@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>MetaV</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1a0033, #000);
+      color: #fff;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .z1 {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        margin-top: 50px;
+    }
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #8a2be2;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 80px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+      margin-top: 50px;
+      margin-left: 50px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ff00cc, #00c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      margin-bottom: 30px;
+      color: #ccc;
+    }
+
+    .buttons {
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      margin-right: 15px;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff00cc, #00c3ff);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #00c3ff;
+      color: #00c3ff;
+    }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .stats div {
+      text-align: left;
+    }
+
+    .stats h3 {
+      font-size: 22px;
+    }
+
+    .stats span {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .hero-img img {
+      width: 600px;
+      border-radius: 10px;
+    }
+
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-img img {
+        margin-top: 30px;
+        width: 300px;
+      }
+    }
+
+    .about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px;
+  gap: 60px;
+  margin-top: -200px;
+}
+
+.about-images {
+  position: relative;
+  width: 400px;
+}
+
+.img-box {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 195, 255, 0.4);
+}
+
+.img-box img {
+  width: 100%;
+  display: block;
+}
+
+.img1 {
+  width: 260px;
+  top: 0;
+  left: 0;
+}
+
+.img2 {
+  width: 240px;
+  bottom: -40px;
+  left: 140px;
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.how {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.how h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.how p {
+  color: #aaa;
+}
+
+/* адаптив */
+@media (max-width: 900px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-images {
+    margin-bottom: 40px;
+  }
+
+  .img1, .img2 {
+    position: static;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+.features {
+  padding: 80px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: #0a0a1a;
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.3s;
+  border: 1px solid rgba(0, 195, 255, 0.15);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #00c3ff;
+  box-shadow: 0 0 20px rgba(0, 195, 255, 0.3);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+}
+/* адаптив */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.latest {
+  padding: 100px 80px;
+  text-align: center;
+}
+
+.latest h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.latest p {
+  color: #aaa;
+  margin-bottom: 50px;
+}
+
+.slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  min-width: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(0, 195, 255, 0.3);
+}
+
+.slide img {
+  width: 100%;
+  display: block;
+}
+
+.slide::after {
+  
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  background: rgba(255,255,255,0.2);
+  padding: 20px;
+  border-radius: 50%;
+}
+
+.slide-title {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* адаптив */
+@media (max-width: 900px) {
+  .slide {
+    min-width: 300px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MetaV</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Resource</a>
+    <a href="#">Pricing</a>
+    <a href="#">About Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="z1">
+    <div class="hero-text">
+        <h1>
+          Explore the future of <br>
+          the <span class="gradient-text">Metaverse</span>
+        </h1>
+        <p>Let's explore and create your experience with metaverse.</p>
+    
+        <div class="buttons">
+          <button class="btn btn-primary">Get Started</button>
+          <button class="btn btn-outline">Explore Now</button>
+        </div>
+    
+        <div class="stats">
+          <div>
+            <h3>29K+</h3>
+            <span>Artworks</span>
+          </div>
+          <div>
+            <h3>18K+</h3>
+            <span>Artists</span>
+          </div>
+          <div>
+            <h3>25K+</h3>
+            <span>Auction</span>
+          </div>
+        </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="./Group 48095504.png" alt="VR Girl">
+  </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-images">
+    <div class="img-box img1">
+      <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432" alt="">
+    </div>
+    <div class="img-box img2">
+      <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac" alt="">
+    </div>
+  </div>
+
+  <div class="about-text">
+    <h2>What is <span class="gradient-text">Metaverse</span></h2>
+    <p>
+      Adipiscing at in tellus integer. Pellentesque massa placerat duis
+      ultricies lacus. Nisi porta lorem mollis aliquam ut porttitor leo.
+      Venenatis cras.
+    </p>
+
+    <button class="btn btn-primary">Know More</button>
+  </div>
+</section>
+
+<section class="how">
+  <h2>
+    How does the <span class="gradient-text">Metaverse work</span>
+  </h2>
+  <p>
+    Adipiscing at in tellus integer. Pellentesque massa placerat duis
+    ultricies. Venenatis cras
+  </p>
+</section>
+
+<section class="features">
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620" alt="">
+      <h3>Discuss with Colleagues</h3>
+      <p>Working online is the same experience as work in an office.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc" alt="">
+      <h3>Virtual Reality Concert</h3>
+      <p>Watching concerts virtually is one of the things in cyberspace.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7" alt="">
+      <h3>Playing Games</h3>
+      <p>For gamers, the metaverse could be an interesting platform.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade" alt="">
+      <h3>Online Travel</h3>
+      <p>With cyberspace, online travel is certainly possible today.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1549880181-56a44cf4a9a5" alt="">
+      <h3>Artworks</h3>
+      <p>Works of art can now be experienced in the digital world.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521334884684-d80222895322" alt="">
+      <h3>Digital Clothing</h3>
+      <p>The community has been active with digital fashion trends.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary">Try now</button>
+        <button class="btn btn-outline">Explore now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="latest">
+  <h2>Our Latest Activity</h2>
+  <p>
+    Adipiscing at in tellus integer. Pellentesque massa placerat
+    duis ultricies. Venenatis cras
+  </p>
+
+  <div class="slider">
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee" alt="">
+      <div class="slide-title">Metaverse Fashion Week</div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7" alt="">
+      <div class="slide-title">VR Concert</div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81" alt="">
+      <div class="slide-title">Digital Art Event</div>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>
